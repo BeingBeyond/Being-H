@@ -79,6 +79,8 @@ actions = policy.get_action(observations)
 
 See [docs/inference.md](docs/inference.md) for the complete API reference.
 
+To run inference on Intel GPUs (XPU), see [Run on Intel GPU (XPU)](docs/inference.md#run-on-intel-gpu-xpu).
+
 ## Supported Robots
 
 Being-H currently provides example configurations for **LIBERO** and **RoboCasa** benchmarks. We will gradually release more pre-built configurations for additional robot platforms.

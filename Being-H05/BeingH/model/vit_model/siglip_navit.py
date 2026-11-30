@@ -7,7 +7,16 @@ from torch import nn
 from transformers.activations import ACT2FN
 from .siglip.configuration_siglip import SiglipVisionConfig as _SiglipVisionConfig
 from .siglip.modeling_siglip import SiglipAttention, SiglipPreTrainedModel
-from flash_attn import flash_attn_varlen_func
+try:
+    from flash_attn import flash_attn_varlen_func
+except ImportError:
+    # flash-attn is CUDA-only; inference uses flex_attention and does not need it.
+    # Code paths that do need it fail with a clear message instead.
+    def flash_attn_varlen_func(*args, **kwargs):
+        raise ImportError(
+            "This code path needs flash-attn, which is not installed "
+            "(CUDA only): pip install flash-attn --no-build-isolation"
+        )
 
 
 class SiglipVisionConfig(_SiglipVisionConfig):

@@ -47,7 +47,7 @@ See [Cross-Embodiment Metadata](#cross-embodiment-metadata) for details.
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `device` | `cuda` | Inference device |
+| `device` | `None` | Inference device, e.g. `cuda`, `xpu` or `cpu`. When not set: CUDA if available, then XPU, then CPU |
 | `num_inference_timesteps` | from ckpt | Flow matching ODE steps |
 | `enable_rtc` | `True` | Enable Real-Time Chunking |
 | `use_mpg` | from ckpt | Override MPG setting |
@@ -82,6 +82,26 @@ result = {
 ```
 
 The output keys match your `DataConfig.ACTION_KEYS`. Actions are unnormalized using the loaded metadata statistics.
+
+## Run on Intel GPU (XPU)
+
+Inference also runs on Intel GPUs through PyTorch's XPU backend. Install PyTorch for XPU and `requirements-xpu.txt` instead of the last two [installation](../README.md#installation) steps (`requirements.txt` and flash-attn). flash-attn is not needed: inference uses `flex_attention`.
+
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/xpu
+pip install -r requirements-xpu.txt
+```
+
+When `device` is not given, the policy uses CUDA if it is available, then XPU, then the CPU, so `scripts/eval/eval-libero.sh` runs on an Intel GPU as it is. To choose the device yourself, pass `device="xpu"` to `BeingHPolicy`, or `--device xpu` to the policy server:
+
+```bash
+python -m BeingH.inference.run_server_vla \
+    --model-path <path-to-checkpoint> \
+    --data-config-name libero_nonorm --dataset-name libero_posttrain --embodiment-tag libero \
+    --no-enable-rtc --device xpu
+```
+
+Only inference has been checked on XPU. Training is unchanged and still targets CUDA (DeepSpeed, flash-attn).
 
 ---
 

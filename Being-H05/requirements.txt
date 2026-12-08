@@ -1,3 +1,9 @@
+# Training and inference on CUDA GPUs. Install flash-attn afterwards (see README.md).
+# torch/torchvision are pinned to the validated PyTorch 2.5.x (same as
+# tutorials/Being-H-EDU); the flash-attn build has to match this torch version.
+torch==2.5.1
+torchvision==0.20.1
+
 pytz
 tensorboard
 timm
@@ -14,3 +20,9 @@ decord==0.6.0
 deepspeed==0.18.2
 accelerate==1.11.0
 transformers==4.57.1
+
+# av: video decoding (BeingH.utils.video_utils); tyro and pyzmq: the policy server
+# (BeingH.inference.run_server_vla).
+av
+tyro
+pyzmq

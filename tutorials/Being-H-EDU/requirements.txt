@@ -9,6 +9,7 @@ torchvision==0.20.1
 
 accelerate==1.11.0
 albumentations==2.0.8
+av==17.1.0
 decord==0.6.0
 einops==0.8.2
 fvcore==0.1.5.post20221221

@@ -1,7 +1,7 @@
 # Inference on Intel GPUs (XPU). Install PyTorch for XPU first, then this file.
-# Same as requirements.txt without deepspeed (training only), plus einops (imported by
-# the model; with CUDA it comes with flash-attn) and tyro and pyzmq for the policy server
-# (BeingH.inference.run_server_vla).
+# Same as requirements.txt without the CUDA torch/torchvision pin, deepspeed (training only)
+# and av (training video decoding), plus einops (imported by the model; with CUDA it comes
+# with flash-attn). tyro and pyzmq are for the policy server (BeingH.inference.run_server_vla).
 pytz
 tensorboard
 timm

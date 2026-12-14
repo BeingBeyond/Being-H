@@ -1081,16 +1081,6 @@ def main():
     logger.info(f"Starting training from step {train_step} to {training_args.max_steps}")
     loop_start_time = time() 
     optimizer.zero_grad()
-    
-    #set_seed(training_args.seed)
-    if not os.path.exists("configs/rng_state.pkl"):
-        rng_state = {'torch_cpu': torch.get_rng_state(),'torch_cuda': torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None}
-        with open("configs/rng_state.pkl", 'wb') as f:
-            pkl.dump(rng_state, f)
-    else:
-        rng_state = pkl.load(open("configs/rng_state.pkl", "rb"))
-        torch.set_rng_state(rng_state['torch_cpu'])
-        torch.cuda.set_rng_state_all(rng_state['torch_cuda'])
 
     accum_action_loss, accum_ce_loss = 0, 0
     total_norm = torch.tensor(0.0, device=device)

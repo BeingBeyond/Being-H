@@ -2,12 +2,13 @@
 
 <p align="center">
     <img src="assets/being-h05.png" width="300"/>
-<p>
+</p>
 
 <div align="center">
 
-[![Blog](https://img.shields.io/badge/Blog-Being--H05-green)](https://research.beingbeyond.com/being-h05)
-[![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b.svg)](https://arxiv.org/pdf/2601.12993)
+[![CoRL 2026 Oral](https://img.shields.io/badge/CoRL%202026-Oral-red)](https://beingbeyond.com/research/being-h05/)
+[![Blog](https://img.shields.io/badge/Blog-Being--H05-green)](https://beingbeyond.com/research/being-h05/)
+[![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b.svg)](https://arxiv.org/abs/2601.12993)
 [![Models](https://img.shields.io/badge/🤗%20Hugging%20Face-Models-yellow)](https://huggingface.co/collections/BeingBeyond/being-h05)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
 
@@ -166,10 +167,10 @@ If you find our work useful, please consider citing us and give a star to our re
 **Being-H0.5**
 
 ```bibtex
-@article{beingbeyond2026beingh05,
-  title={Being-H0. 5: Scaling Human-Centric Robot Learning for Cross-Embodiment Generalization},
-  author={Luo, Hao and Wang, Ye and Zhang, Wanpeng and Zheng, Sipeng and Xi, Ziheng and Xu, Chaoyi and Xu, Haiweng and Yuan, Haoqi and Zhang, Chi and Wang, Yiqing and others},
-  journal={arXiv preprint arXiv:2601.12993},
+@inproceedings{beingbeyond2026beingh05,
+  title={{Being-H0.5}: Scaling Human-Centric Robot Learning for Cross-Embodiment Generalization},
+  author={Luo, Hao and Wang, Ye and Zhang, Wanpeng and Zheng, Sipeng and Xi, Ziheng and Xu, Chaoyi and Xu, Haiweng and Yuan, Haoqi and Zhang, Chi and Wang, Yiqing and Feng, Yicheng and Lu, Zongqing},
+  booktitle={Conference on Robot Learning (CoRL)},
   year={2026}
 }
 ```

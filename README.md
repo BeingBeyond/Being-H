@@ -15,7 +15,7 @@ Across the family, **Being-H0.8** is our flagship **tactile WAM** model, **Being
 
 | Project&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Positioning&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Summary | Links&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---------|-------------|---------|-------|
-| **Being-H0.8** | Flagship Tactile WAM | A latent tactile world-action model pretrained on 500,000+ hours of egocentric human video for contact-rich manipulation. | [Blog](https://beingbeyond.com/research/being-h08/) |
+| [Being-H0.8](https://beingbeyond.com/research/being-h08/) | Flagship Tactile WAM | A latent tactile world-action model pretrained on 500,000+ hours of egocentric human video for contact-rich manipulation. | [Blog](https://beingbeyond.com/research/being-h08/) |
 | [Being-H0.7](Being-H07/) | Latent WAM (NeurIPS 2026) | A latent world-action model from egocentric videos with future-aware latent reasoning. | [Blog](https://beingbeyond.com/research/being-h07/) / [Paper](https://arxiv.org/abs/2605.00078) |
 | [Being-H0.5](Being-H05/) | Flagship VLA (CoRL 2026 Oral) | A human-centric VLA model for cross-embodiment generalization with a unified action space. | [Blog](https://beingbeyond.com/research/being-h05/) / [Paper](https://arxiv.org/abs/2601.12993) / [Models](https://huggingface.co/collections/BeingBeyond/being-h05) |
 | [Being-H0](https://github.com/BeingBeyond/Being-H/tree/being-h0) | Previous VLA (ICML 2026) | The first Being-H release for human-video VLA pretraining. | [Blog](https://beingbeyond.com/research/being-h0/) / [Paper](https://arxiv.org/abs/2507.15597) / [Models](https://huggingface.co/collections/BeingBeyond/being-h0) |
@@ -26,10 +26,10 @@ Across the family, **Being-H0.8** is our flagship **tactile WAM** model, **Being
 - **[2026-09-30]**: **Being-H0.5** is selected for an **Oral presentation** at **CoRL 2026**! 🎉🔥
 - **[2026-09-24]**: **Being-H0.7** is accepted by **NeurIPS 2026**! 🔥🔥
 - **[2026-09-05]**: **Being-H0.5** is accepted by **CoRL 2026**! 🔥🔥
-- **[2026-07-28]**: We publish **Being-H0.8**, our flagship latent tactile world-action model pretrained on 500,000+ hours of egocentric human video. See the [blog](https://beingbeyond.com/research/being-h08/). Paper and code are coming soon!
+- **[2026-07-28]**: We publish **Being-H0.8**, our flagship latent tactile world-action model pretrained on 500,000+ hours of egocentric human video. See the [blog](https://beingbeyond.com/research/being-h08/).
 - **[2026-06-09]**: We add [Being-H-EDU](tutorials/Being-H-EDU/), an educational tutorial workspace for post-training and deployment examples.
 - **[2026-05-01]**: **Being-H0** is accepted by **ICML 2026**! Welcome to connect with the BeingBeyond Team at the venue then! 🔥🔥
-- **[2026-04-14]**: We publish **Being-H0.7**, our latent WAM model. See the [blog](https://beingbeyond.com/research/being-h07/) and [paper](https://arxiv.org/abs/2605.00078). Code and checkpoints are coming soon!
+- **[2026-04-14]**: We publish **Being-H0.7**, our latent WAM model. See the [blog](https://beingbeyond.com/research/being-h07/) and [paper](https://arxiv.org/abs/2605.00078).
 - **[2026-03-20]**: We release the [UniHand_Preview](https://huggingface.co/datasets/BeingBeyond/UniHand_Preview) dataset, a subset of the Being-H0.5 pre-training mixture.
 - **[2026-01-24]**: We update the H0.5 training, inference, and data preparation docs, and open-source post-training data for PND Adam-U through our [Hugging Face dataset collection](https://huggingface.co/collections/BeingBeyond/pnd-adam-u-data).
 - **[2026-01-20]**: We publish **Being-H0.5**, our flagship VLA model for cross-embodiment generalization.

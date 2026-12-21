@@ -245,14 +245,9 @@ def run_trial_worker(args):
     # Each worker must have its own independent random seed
     set_seed_everywhere(seed)
 
-    # Each worker creates its own policy client instance
-    policy = initialize_model(cfg)
-
-    # Each worker creates its own environment instance
     task_suite = benchmark.get_benchmark_dict()[cfg.task_suite_name]()
     task = task_suite.get_task(task_id)
-    env, task_description = get_libero_env(task, resolution=cfg.env_img_res)
-    env.seed(seed) # Ensure environment also uses the correct seed
+    task_description = task.language
 
     # 2. Get initial state (this logic is migrated from the original run_task function)
     initial_states, all_initial_states = load_initial_states(cfg, task_suite, task_id)
@@ -278,13 +273,19 @@ def run_trial_worker(args):
         }
 
     # 3. Run single episode
-    success, replay_images = run_episode(
-        cfg,
-        env,
-        task_description,
-        policy,
-        initial_state,
-    )
+    policy = initialize_model(cfg)
+    env, task_description = get_libero_env(task, resolution=cfg.env_img_res)
+    try:
+        env.seed(seed)
+        success, replay_images = run_episode(
+            cfg,
+            env,
+            task_description,
+            policy,
+            initial_state,
+        )
+    finally:
+        env.close()
 
     if trial_idx < cfg.num_save_videos_per_task:
         # Call function to save video
@@ -294,8 +295,6 @@ def run_trial_worker(args):
             success=success,
             task_description=task_description,
             video_dir=cfg.video_dir)
-
-    env.close()
 
     # 5. Return serializable (pickleable) result
     return {

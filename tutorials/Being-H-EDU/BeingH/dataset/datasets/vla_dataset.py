@@ -316,7 +316,10 @@ class LeRobotIterableDataset(torch.utils.data.IterableDataset):
         selected_parquet_paths_map = self._filter_dataset_episodes(dataset_path_list)
         
         self.logger.info(f"Preparing sample index from filtered data...")
-        self.all_steps = self._prepare_sample_index(selected_parquet_paths_map)
+        self.all_steps = self._prepare_sample_index(selected_parquet_paths_map, self.initial_seed)
+        if self.frame_steping:
+            self.selected_parquet_paths_map = selected_parquet_paths_map
+            self.all_steps_len = len(self.all_steps)
         
         self.task_info = self._load_task_info(dataset_path_list)
         self.episode_info = self._load_episode_info(dataset_path_list)
@@ -386,19 +389,15 @@ class LeRobotIterableDataset(torch.utils.data.IterableDataset):
         """
         # 1. Reset sample index if needed (frame stepping mode)
         if reset_sample and self.frame_steping:
-            worker_info = torch.utils.data.get_worker_info()
-            worker_id = worker_info.id if worker_info is not None else 0
+            # Each worker owns a separate dataset copy. Rebuild the same index before sharding.
+            self.all_steps = self._prepare_sample_index(self.selected_parquet_paths_map, seed)
 
-            if self.local_rank == 0 and worker_id == 0:
-                self.logger.info(f"Resetting sample index at epoch with seed {seed}")
-                self.all_steps = self._prepare_sample_index(self.selected_parquet_paths_map)
-
-                # Ensure consistent sample count across epochs
-                if len(self.all_steps) < self.all_steps_len:
-                    self.all_steps.extend(self.all_steps[:self.all_steps_len - len(self.all_steps)])
-                elif len(self.all_steps) > self.all_steps_len:
-                    self.all_steps = self.all_steps[len(self.all_steps) - self.all_steps_len:]
-                assert len(self.all_steps) == self.all_steps_len
+            # Ensure consistent sample count across epochs
+            if len(self.all_steps) < self.all_steps_len:
+                self.all_steps.extend(self.all_steps[:self.all_steps_len - len(self.all_steps)])
+            elif len(self.all_steps) > self.all_steps_len:
+                self.all_steps = self.all_steps[len(self.all_steps) - self.all_steps_len:]
+            assert len(self.all_steps) == self.all_steps_len
 
         # 2. Global shuffle (MUST be identical across all ranks)
         # Use numpy's Generator API for better reproducibility
@@ -693,10 +692,13 @@ class LeRobotIterableDataset(torch.utils.data.IterableDataset):
         
         return selected_paths_map
 
-    def _prepare_sample_index(self, selected_paths_map: Dict[str, List[Tuple[Path, int]]]) -> List:
+    def _prepare_sample_index(self, selected_paths_map: Dict[str, List[Tuple[Path, int]]], seed: int) -> List:
         """
         [Final optimization] Efficiently prepare sampling index based on pre-provided (path, length) metadata.
         """
+        # Frame offsets and capped sampling must not depend on worker-specific augmentation RNGs.
+        frame_rng = random.Random(seed) if self.frame_steping else random
+        sample_rng = np.random.RandomState(seed % (2**32)) if self.frame_steping else np.random
         index = []
         # Keys of selected_paths_map are sub_dataset_name, values are lists of (Path, length) tuples
         for sub_dataset_name, episode_info_list in selected_paths_map.items():
@@ -726,12 +728,10 @@ class LeRobotIterableDataset(torch.utils.data.IterableDataset):
                 self.logger.info(f"Sampling {total_rows/(1_000_000*self.frame_step_size[sub_dataset_name]):.3f}M steps, Using all {total_rows/1_000_000:.3f}M steps with frame_step_size {self.frame_step_size[sub_dataset_name]} from {sub_dataset_name}.")
 
                 sub_dataset_index = []
+                stride = self.frame_step_size[sub_dataset_name]
                 for entry in manifest:
-                    #for step in range(entry['rows']):
-                    #   sub_dataset_index.append((sub_dataset_name, entry['path'], step))
-
-                    start_frame_idx = random.randint(0, self.frame_step_size[sub_dataset_name]-1)
-                    for step in range(start_frame_idx, entry['rows'], self.frame_step_size[sub_dataset_name]):
+                    start_frame_idx = frame_rng.randrange(min(stride, entry['rows']))
+                    for step in range(start_frame_idx, entry['rows'], stride):
                         sub_dataset_index.append((sub_dataset_name, entry['path'], step))
             else:
                 # 3. Efficient weighted sampling
@@ -741,7 +741,7 @@ class LeRobotIterableDataset(torch.utils.data.IterableDataset):
                 weights = np.array([entry['rows'] for entry in manifest], dtype=np.float64)
                 probabilities = weights / weights.sum()
                 
-                sampled_file_indices = np.random.choice(
+                sampled_file_indices = sample_rng.choice(
                     len(file_paths), 
                     size=num_frames_to_sample, 
                     p=probabilities,
@@ -754,7 +754,7 @@ class LeRobotIterableDataset(torch.utils.data.IterableDataset):
                 for file_idx, num_samples in zip(unique_indices, counts):
                     selected_path = manifest[file_idx]['path']
                     num_rows_in_file = manifest[file_idx]['rows']
-                    sampled_steps = np.random.randint(0, num_rows_in_file, size=num_samples)
+                    sampled_steps = sample_rng.randint(0, num_rows_in_file, size=num_samples)
                     
                     for step in sampled_steps:
                         sub_dataset_index.append((sub_dataset_name, selected_path, int(step)))
